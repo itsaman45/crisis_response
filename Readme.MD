@@ -44,7 +44,7 @@ project-root/
 │   └── vite.config.js
 └── database.sql
 
-
+```
 
 
 ---
