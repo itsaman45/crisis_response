@@ -1,0 +1,80 @@
+import { useEffect, useState } from "react";
+import {
+  getWardIncidents,
+  updateIncidentStatus
+} from "../services/api";
+
+const WardDashboard = () => {
+  const [incidents, setIncidents] = useState([]);
+  const [message, setMessage] = useState("");
+
+  const wardId = 1; // hardcoded for demo
+
+  const loadIncidents = async () => {
+    const data = await getWardIncidents(wardId);
+    setIncidents(data);
+  };
+
+  useEffect(() => {
+    loadIncidents();
+  }, []);
+
+  const startHandling = async (id) => {
+    const res = await updateIncidentStatus(id, "IN_PROGRESS");
+    setMessage(res.message || "");
+    loadIncidents();
+  };
+
+  const resolveIncident = async (id) => {
+    const res = await updateIncidentStatus(id, "RESOLVED");
+    setMessage(res.message || "");
+    loadIncidents();
+  };
+
+  return (
+    <div>
+      <h3>🏘️ Ward Dashboard (Ward 1)</h3>
+
+      {message && <p><b>{message}</b></p>}
+
+      {incidents.length === 0 ? (
+        <p>No incidents for this ward</p>
+      ) : (
+        incidents.map((incident) => (
+          <div
+            key={incident.id}
+            style={{
+              border: "1px solid #ccc",
+              padding: "10px",
+              marginBottom: "10px"
+            }}
+          >
+            <p><b>Type:</b> {incident.type}</p>
+            <p><b>Severity:</b> {incident.severity}</p>
+            <p><b>Status:</b> {incident.status}</p>
+
+            {incident.status === "NEW" && (
+              <button onClick={() => startHandling(incident.id)}>
+                Start Handling
+              </button>
+            )}
+
+            {incident.status === "IN_PROGRESS" && (
+              <button onClick={() => resolveIncident(incident.id)}>
+                Resolve
+              </button>
+            )}
+
+            {incident.status === "ESCALATED" && (
+              <p style={{ color: "red" }}>
+                🚨 Escalated to City Level
+              </p>
+            )}
+          </div>
+        ))
+      )}
+    </div>
+  );
+};
+
+export default WardDashboard;
