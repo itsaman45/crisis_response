@@ -26,21 +26,22 @@ Built for hackathons / final‑year projects.
 
 ## 📂 Project Structure
 
+```text
 project-root/
 ├── backend/
-│ ├── src/
-│ │ ├── controllers/
-│ │ ├── models/
-│ │ ├── routes/
-│ │ ├── config/
-│ │ └── app.js
-│ ├── server.js
-│ ├── package.json
-│ └── .env
+│   ├── src/
+│   │   ├── controllers/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── config/
+│   │   └── app.js
+│   ├── server.js
+│   ├── package.json
+│   └── .env
 ├── frontend/
-│ ├── src/
-│ ├── package.json
-│ └── vite.config.js
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
 └── database.sql
 
 
