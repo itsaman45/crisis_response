@@ -7,19 +7,22 @@ function App() {
   const [page, setPage] = useState("report");
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h2>Integrated Crisis Response Platform</h2>
+    <>
+      <div className="navbar">
+        <h3>🚨 Crisis Response System</h3>
+        <div>
+          <button onClick={() => setPage("report")}>Citizen</button>
+          <button onClick={() => setPage("ward")}>Ward</button>
+          <button onClick={() => setPage("city")}>City</button>
+        </div>
+      </div>
 
-      <button onClick={() => setPage("report")}>Citizen</button>
-      <button onClick={() => setPage("ward")}>Ward Dashboard</button>
-      <button onClick={() => setPage("city")}>City Dashboard</button>
-
-      <hr />
-
-      {page === "report" && <ReportIncident />}
-      {page === "ward" && <WardDashboard />}
-      {page === "city" && <CityDashboard />}
-    </div>
+      <div className="container">
+        {page === "report" && <ReportIncident />}
+        {page === "ward" && <WardDashboard />}
+        {page === "city" && <CityDashboard />}
+      </div>
+    </>
   );
 }
 

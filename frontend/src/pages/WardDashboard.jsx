@@ -32,49 +32,63 @@ const WardDashboard = () => {
   };
 
   return (
-    <div>
-      <h3>🏘️ Ward Dashboard (Ward 1)</h3>
+  <div>
+    <h3>🏘️ Ward Dashboard (Ward 1)</h3>
 
-      {message && <p><b>{message}</b></p>}
+    {message && <p><b>{message}</b></p>}
 
-      {incidents.length === 0 ? (
-        <p>No incidents for this ward</p>
-      ) : (
-        incidents.map((incident) => (
-          <div
-            key={incident.id}
-            style={{
-              border: "1px solid #ccc",
-              padding: "10px",
-              marginBottom: "10px"
-            }}
-          >
-            <p><b>Type:</b> {incident.type}</p>
-            <p><b>Severity:</b> {incident.severity}</p>
-            <p><b>Status:</b> {incident.status}</p>
+    {Array.isArray(incidents) && incidents.length === 0 && (
+      <p>No incidents for this ward</p>
+    )}
 
-            {incident.status === "NEW" && (
-              <button onClick={() => startHandling(incident.id)}>
-                Start Handling
-              </button>
+    {Array.isArray(incidents) &&
+      incidents.map((incident) => (
+        <div className="card" key={incident.id}>
+          <p><b>Type:</b> {incident.type}</p>
+          <p><b>Severity:</b> {incident.severity}</p>
+
+          <p>
+            <b>Status:</b>{" "}
+            {incident.status ? (
+              <span
+                className={`status-${incident.status
+                  .toLowerCase()
+                  .replace("_", "")}`}
+              >
+                {incident.status}
+              </span>
+            ) : (
+              "UNKNOWN"
             )}
+          </p>
 
-            {incident.status === "IN_PROGRESS" && (
-              <button onClick={() => resolveIncident(incident.id)}>
-                Resolve
-              </button>
-            )}
+          {incident.status === "NEW" && (
+            <button
+              className="primary"
+              onClick={() => startHandling(incident.id)}
+            >
+              Start Handling
+            </button>
+          )}
 
-            {incident.status === "ESCALATED" && (
-              <p style={{ color: "red" }}>
-                🚨 Escalated to City Level
-              </p>
-            )}
-          </div>
-        ))
-      )}
-    </div>
-  );
+          {incident.status === "IN_PROGRESS" && (
+            <button
+              className="primary"
+              onClick={() => resolveIncident(incident.id)}
+            >
+              Resolve
+            </button>
+          )}
+
+          {incident.status === "ESCALATED" && (
+            <p className="status-escalated">
+              🚨 Escalated to City Level
+            </p>
+          )}
+        </div>
+      ))}
+  </div>
+);
 };
 
 export default WardDashboard;

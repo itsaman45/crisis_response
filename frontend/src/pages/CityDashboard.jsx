@@ -16,19 +16,13 @@ const CityDashboard = () => {
   return (
     <div>
       <h3>🏙️ City Control Room</h3>
+      
 
       {incidents.length === 0 ? (
         <p>No escalated incidents</p>
       ) : (
         incidents.map((incident) => (
-          <div
-            key={incident.id}
-            style={{
-              border: "1px solid red",
-              padding: "10px",
-              marginBottom: "10px"
-            }}
-          >
+          <div className="card" style={{ borderLeft: "6px solid red" }}>
             <p><b>Type:</b> {incident.type}</p>
             <p><b>Severity:</b> {incident.severity}</p>
             <p><b>Status:</b> {incident.status}</p>
